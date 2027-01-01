@@ -9,20 +9,23 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial;overflow:hidden}
 #wrap{position:fixed;inset:0;background:#000}
 video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hud{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:6px;justify-content:space-between;z-index:5}
-.b{background:rgba(0,0,0,.65);border:1px solid #007bff;border-radius:12px;padding:7px 12px;font-weight:bold;font-size:15px}
-#danger{position:absolute;top:54px;left:50%;transform:translateX(-50%);background:red;padding:8px 20px;border-radius:14px;font-size:22px;font-weight:bold;display:none;z-index:6;white-space:nowrap}
-#bottom{position:absolute;bottom:0;right:0;left:0;z-index:5;background:linear-gradient(transparent,rgba(0,10,30,.92) 35%);padding:26px 10px 10px;text-align:center}
-#info{font-size:20px;font-weight:bold;margin-bottom:8px;text-shadow:0 2px 4px #000}
-button{background:#007bff;color:#fff;border:0;padding:12px 26px;font-size:18px;border-radius:14px;font-weight:bold;margin:0 4px}
+#hud{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:6px;justify-content:space-between;align-items:center;z-index:5}
+.b{background:rgba(0,0,0,.65);border:1px solid #007bff;border-radius:12px;padding:8px 12px;font-weight:bold;font-size:15px;white-space:nowrap}
+button{background:#007bff;color:#fff;border:0;padding:9px 18px;font-size:16px;border-radius:12px;font-weight:bold;white-space:nowrap}
 .red{background:#d00}
-@media (orientation:portrait){#info{font-size:18px}}
+#danger{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:red;padding:8px 20px;border-radius:14px;font-size:22px;font-weight:bold;display:none;z-index:6;white-space:nowrap}
+#info{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,10,30,.75);border:1px solid #007bff;border-radius:12px;padding:7px 18px;font-size:18px;font-weight:bold;white-space:nowrap}
 </style></head><body>
 <div id="wrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas>
-<div id="hud"><div class="b">👁 Walow Eye</div><div class="b" id="fps">FPS: 0</div><div class="b" id="count">الآن: 0</div></div>
+<div id="hud">
+ <div class="b">👁 Walow Eye</div>
+ <button id="btn">▶ تشغيل</button>
+ <div class="b" id="fps">FPS: 0</div>
+ <button class="red" onclick="location.reload()">■ إيقاف</button>
+ <div class="b" id="count">الآن: 0</div>
+</div>
 <div id="danger">⚠ قريب زيادة!</div>
-<div id="bottom"><div id="info">اضغط تشغيل واقلب الموبايل بالعرض</div>
-<button id="btn">▶ تشغيل</button><button class="red" onclick="location.reload()">■ إيقاف</button></div>
+<div id="info">اضغط تشغيل فوق واقلب الموبايل بالعرض</div>
 </div>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 <script type="module">

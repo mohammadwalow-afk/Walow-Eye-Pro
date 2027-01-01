@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Walow Eye Fast</title>
+<title>Walow Eye Katrina</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#007bff">
@@ -21,7 +21,7 @@ button{background:#007bff;color:#fff;border:0;padding:9px 18px;font-size:16px;bo
 </style></head><body>
 <div id="wrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas>
 <div id="hud">
- <div class="b">👁 Walow Eye v10</div>
+ <div class="b">👁 Katrina v11</div>
  <button id="btn">▶ تشغيل</button>
  <div class="b" id="fps">FPS: 0</div>
  <button class="red" onclick="location.reload()">■ إيقاف</button>
@@ -29,9 +29,9 @@ button{background:#007bff;color:#fff;border:0;padding:9px 18px;font-size:16px;bo
 </div>
 <div id="danger">⚠ قريب زيادة!</div>
 <div id="speed"><div id="speedNum">--</div><small>كم / ساعة</small></div>
-<div id="info">اضغط تشغيل فوق</div>
+<div id="info">اضغط تشغيل فوق، كاترينا ناطرتك</div>
 </div>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=10');</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=11');</script>
 <script type="module">
 import {FilesetResolver,ObjectDetector} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d'),info=document.getElementById('info');
@@ -59,16 +59,16 @@ function startGPS(){
  {enableHighAccuracy:true,maximumAge:1000,timeout:10000});
 }
 document.getElementById('btn').onclick=async()=>{
- lastSay=0;speak('اشتغلت عين والو، أنا معك',0);
+ lastSay=0;speak('اشتغلت عين والو، أنا كاترينا، أنا معك',0);
  startGPS();
- info.textContent='جاري تحميل العقل السريع...';
+ info.textContent='كاترينا عم تفتح عيونها...';
  try{await document.documentElement.requestFullscreen();}catch(e){}
  const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
  detector=await ObjectDetector.createFromOptions(vision,{
   baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"GPU"},
   runningMode:"VIDEO",scoreThreshold:0.45,maxResults:10,categoryAllowlist:Object.keys(names)});
  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}},audio:false});
- await v.play();info.textContent='اشتغلت العين';loop();
+ await v.play();info.textContent='كاترينا اشتغلت';loop();
 };
 function loop(){
  requestAnimationFrame(loop);
@@ -80,7 +80,6 @@ function loop(){
  ctx.moveTo(c.width*.32,c.height);ctx.lineTo(c.width*.47,c.height*.55);
  ctx.moveTo(c.width*.68,c.height);ctx.lineTo(c.width*.53,c.height*.55);ctx.stroke();
 
- // حدود الخطر تكبر مع السرعة
  let brakeAt=Math.max(3,mySpeed*0.15);
  let angryAt=Math.max(7,mySpeed*0.3);
  let alertAt=Math.max(12,mySpeed*0.5);

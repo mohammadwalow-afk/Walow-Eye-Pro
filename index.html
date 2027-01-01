@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Walow Eye Fast</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#007bff">
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;overflow:hidden}
 #wrap{position:relative;width:100vw;height:78vh}
@@ -19,28 +22,26 @@ button{background:#007bff;color:#fff;border:0;padding:15px 22px;font-size:18px;b
 <div id="danger">⚠ قريب زيادة!</div></div>
 <div id="info">اضغط تشغيل</div>
 <div id="bar"><button id="btn">▶ تشغيل</button><button class="red" onclick="location.reload()">■ إيقاف</button></div>
-
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 <script type="module">
 import {FilesetResolver,ObjectDetector} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d'),info=document.getElementById('info');
 let detector,lastTime=-1,frames=0,lastFps=Date.now(),lastWarn=0;
 const names={car:'سيارة',truck:'شاحنة',bus:'باص',motorcycle:'دراجة',person:'شخص',bicycle:'دراجة'};
 const realW={car:1.8,truck:2.5,bus:2.5,motorcycle:.8,person:.5,bicycle:.6};
-
 document.getElementById('btn').onclick=async()=>{
  info.textContent='جاري تحميل العقل السريع...';
  const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
  detector=await ObjectDetector.createFromOptions(vision,{
   baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"GPU"},
-  runningMode:"VIDEO",scoreThreshold:0.45,maxResults:10,
-  categoryAllowlist:Object.keys(names)
- });
+  runningMode:"VIDEO",scoreThreshold:0.45,maxResults:10,categoryAllowlist:Object.keys(names)});
  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}},audio:false});
  await v.play(); info.textContent='اشتغلت العين السريعة'; loop();
 };
 function speak(t){let n=Date.now();if(n-lastWarn<3500)return;lastWarn=n;
  let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u);navigator.vibrate?.(200);}
-
 function loop(){
  requestAnimationFrame(loop);
  if(!detector||v.currentTime===lastTime)return; lastTime=v.currentTime;
@@ -50,10 +51,9 @@ function loop(){
  ctx.strokeStyle='rgba(0,180,255,.9)';ctx.lineWidth=3;ctx.beginPath();
  ctx.moveTo(c.width*.32,c.height);ctx.lineTo(c.width*.47,c.height*.55);
  ctx.moveTo(c.width*.68,c.height);ctx.lineTo(c.width*.53,c.height*.55);ctx.stroke();
-
  let closest=999,closeName='';
  for(const d of res.detections){
-  const cat=d.categories[0].categoryName, box=d.boundingBox;
+  const cat=d.categories[0].categoryName,box=d.boundingBox;
   if(!names[cat])continue;
   const dist=realW[cat]*380/box.width;
   if(dist<closest){closest=dist;closeName=names[cat];}

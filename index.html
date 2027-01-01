@@ -1,76 +1,72 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Walow Eye Turbo</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+<title>Walow Eye Fast</title>
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;overflow:hidden}
 #wrap{position:relative;width:100vw;height:78vh}
 video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hud{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:6px;justify-content:space-between;z-index:5}
-.b{background:rgba(0,0,0,.65);border:1px solid #007bff;border-radius:12px;padding:8px 10px;font-weight:bold;font-size:15px}
+.b{background:rgba(0,0,0,.65);border:1px solid #007bff;border-radius:12px;padding:8px 10px;font-weight:bold}
 #info{text-align:center;font-size:20px;padding:8px;background:#0a1628}
-#bar{display:flex;gap:8px;padding:10px;background:#0a1628;justify-content:center;flex-wrap:wrap}
+#bar{display:flex;gap:8px;padding:10px;background:#0a1628;justify-content:center}
 button{background:#007bff;color:#fff;border:0;padding:15px 22px;font-size:18px;border-radius:14px;font-weight:bold}
-.red{background:#d00}.dark{background:#223}
+.red{background:#d00}
 #danger{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:red;padding:10px 20px;border-radius:14px;font-size:24px;font-weight:bold;display:none;z-index:6}
 </style></head><body>
 <div id="wrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas>
-<div id="hud"><div class="b">👁 Walow Eye Turbo</div><div class="b" id="fps">FPS: 0</div><div class="b" id="count">0</div></div>
+<div id="hud"><div class="b">👁 Walow Eye Fast</div><div class="b" id="fps">FPS: 0</div><div class="b" id="count">0</div></div>
 <div id="danger">⚠ قريب زيادة!</div></div>
 <div id="info">اضغط تشغيل</div>
-<div id="bar"><button onclick="start()">▶ تشغيل</button>
-<button class="dark" onclick="document.documentElement.requestFullscreen()">⛶ كاملة</button>
-<button class="red" onclick="location.reload()">■ إيقاف</button></div>
-<script>
-const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d');
-const info=document.getElementById('info');
-let model,busy=false,frames=0,last=Date.now(),lastWarn=0,tracks=new Map(),nextId=1,total=0;
-const names={car:'سيارة',truck:'شاحنة',bus:'باص',motorcycle:'دراجة',person:'شخص'};
-const realW={car:1.8,truck:2.5,bus:2.5,motorcycle:.8,person:.5};
+<div id="bar"><button id="btn">▶ تشغيل</button><button class="red" onclick="location.reload()">■ إيقاف</button></div>
 
-async function start(){
- info.textContent='جاري تحميل العقل...';
- await tf.setBackend('webgl'); await tf.ready();
- model=await cocoSsd.load({base:'lite_mobilenet_v2'});
+<script type="module">
+import {FilesetResolver,ObjectDetector} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d'),info=document.getElementById('info');
+let detector,lastTime=-1,frames=0,lastFps=Date.now(),lastWarn=0;
+const names={car:'سيارة',truck:'شاحنة',bus:'باص',motorcycle:'دراجة',person:'شخص',bicycle:'دراجة'};
+const realW={car:1.8,truck:2.5,bus:2.5,motorcycle:.8,person:.5,bicycle:.6};
+
+document.getElementById('btn').onclick=async()=>{
+ info.textContent='جاري تحميل العقل السريع...';
+ const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+ detector=await ObjectDetector.createFromOptions(vision,{
+  baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"GPU"},
+  runningMode:"VIDEO",scoreThreshold:0.45,maxResults:10,
+  categoryAllowlist:Object.keys(names)
+ });
  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}},audio:false});
  await v.play(); info.textContent='اشتغلت العين السريعة'; loop();
-}
+};
 function speak(t){let n=Date.now();if(n-lastWarn<3500)return;lastWarn=n;
  let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u);navigator.vibrate?.(200);}
 
-async function loop(){
+function loop(){
  requestAnimationFrame(loop);
- if(busy||!v.videoWidth)return; busy=true;
+ if(!detector||v.currentTime===lastTime)return; lastTime=v.currentTime;
  c.width=v.videoWidth;c.height=v.videoHeight;
- const preds=await model.detect(v,10,0.42);
+ const res=detector.detectForVideo(v,performance.now());
  ctx.clearRect(0,0,c.width,c.height);
  ctx.strokeStyle='rgba(0,180,255,.9)';ctx.lineWidth=3;ctx.beginPath();
  ctx.moveTo(c.width*.32,c.height);ctx.lineTo(c.width*.47,c.height*.55);
  ctx.moveTo(c.width*.68,c.height);ctx.lineTo(c.width*.53,c.height*.55);ctx.stroke();
 
- let closest=999,name='',nowCount=0,seen=new Set();
- for(const p of preds){
-  if(!names[p.class])continue;
-  const[x,y,w,h]=p.bbox,cx=x+w/2,cy=y+h/2,dist=realW[p.class]*380/w;
-  let id=null,best=80;
-  for(const[tid,t]of tracks){let d=Math.hypot(cx-t.cx,cy-t.cy);if(d<best){best=d;id=tid;}}
-  if(!id){id=nextId++;if(p.class!=='person')total++;}
-  tracks.set(id,{cx,cy});seen.add(id);nowCount++;
-  if(dist<closest){closest=dist;name=names[p.class];}
+ let closest=999,closeName='';
+ for(const d of res.detections){
+  const cat=d.categories[0].categoryName, box=d.boundingBox;
+  if(!names[cat])continue;
+  const dist=realW[cat]*380/box.width;
+  if(dist<closest){closest=dist;closeName=names[cat];}
   let col=dist<7?'red':dist<15?'yellow':'#00ff66';
-  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);
-  ctx.fillStyle='rgba(0,0,0,.75)';ctx.fillRect(x,Math.max(0,y-30),150,28);
+  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.strokeRect(box.originX,box.originY,box.width,box.height);
+  ctx.fillStyle='rgba(0,0,0,.75)';ctx.fillRect(box.originX,Math.max(0,box.originY-30),160,28);
   ctx.fillStyle=col;ctx.font='bold 18px Arial';ctx.textAlign='left';
-  ctx.fillText(`#${id} ${names[p.class]} ${dist.toFixed(0)}م`,x+4,Math.max(20,y-8));
+  ctx.fillText(`${names[cat]} ${dist.toFixed(0)}م`,box.originX+4,Math.max(20,box.originY-8));
  }
- for(const id of[...tracks.keys()])if(!seen.has(id))tracks.delete(id);
- document.getElementById('count').textContent=`الآن ${nowCount} | الكل ${total}`;
+ document.getElementById('count').textContent='الآن: '+res.detections.length;
  document.getElementById('danger').style.display=closest<7?'block':'none';
- info.textContent=closest<999?`أقرب شي: ${name} على ${closest.toFixed(0)} متر`:'الطريق فاضي قدامك';
+ info.textContent=closest<999?`أقرب شي: ${closeName} على ${closest.toFixed(0)} متر`:'الطريق فاضي قدامك';
  if(closest<7)speak('انتبه قريب زيادة');
- frames++;if(Date.now()-last>1000){document.getElementById('fps').textContent='FPS: '+frames;frames=0;last=Date.now();}
- busy=false;
+ frames++;if(Date.now()-lastFps>1000){document.getElementById('fps').textContent='FPS: '+frames;frames=0;lastFps=Date.now();}
 }
 </script></body></html>

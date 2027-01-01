@@ -18,43 +18,43 @@ button{background:#007bff;color:#fff;border:0;padding:9px 18px;font-size:16px;bo
 #info{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,10,30,.75);border:1px solid #007bff;border-radius:12px;padding:7px 18px;font-size:17px;font-weight:bold;white-space:nowrap;max-width:55vw;overflow:hidden;text-overflow:ellipsis}
 #speed{position:absolute;bottom:10px;left:10px;z-index:5;width:92px;height:92px;border-radius:50%;background:rgba(0,10,30,.8);border:3px solid #007bff;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #speedNum{font-size:32px;font-weight:bold;line-height:1}#speed small{font-size:11px;color:#9fd0ff}
-#tools{position:absolute;bottom:150px;right:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+#tools{position:absolute;bottom:165px;right:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
 #shot{position:absolute;top:100px;right:10px;z-index:6;width:110px;border:2px solid red;border-radius:10px;display:none}
-/* كاترينا ومشاعرها */
-#katrina{position:absolute;bottom:8px;right:8px;z-index:7;width:132px;height:132px;border-radius:50%;
- background:radial-gradient(circle at 50% 35%,#ffe9f3,#ffc7dd);border:3px solid #ff5c9e;
+/* كاترينا الجميلة وشعرها ظاهر */
+#katrina{position:absolute;bottom:8px;right:8px;z-index:7;width:148px;height:148px;border-radius:50%;
+ background:radial-gradient(circle at 50% 30%,#fff7fb,#ffd6e8);border:3px solid #ff5c9e;
  box-shadow:0 4px 18px rgba(0,0,0,.6);overflow:hidden;transition:border-color .2s}
 #katrina.angry{border-color:#ff9800}
 #katrina.furious{border-color:red;animation:shake .15s infinite;background:radial-gradient(circle at 50% 35%,#ffe0e0,#ff9e9e)}
 #katrina.happy{border-color:#00c853;background:radial-gradient(circle at 50% 35%,#fff3e0,#ffd1e8);animation:bounce .5s infinite alternate}
 @keyframes shake{0%{transform:translateX(0)}50%{transform:translateX(3px) rotate(1.5deg)}100%{transform:translateX(-3px)}}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-#mouth{transform-origin:60px 88px;transform:scaleY(.25)}
-#katrina.talking #mouth{animation:talk .2s infinite alternate}
-@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.2)}}
+#mouth{transform-origin:60px 90px;transform:scaleY(.3)}
+#katrina.talking #mouth{animation:talk .18s infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.25)}}
 #smile,#angryMouth{display:none}
 #katrina.happy:not(.talking) #mouth{display:none}
 #katrina.happy:not(.talking) #smile{display:block}
 #katrina.furious:not(.talking) #mouth{display:none}
 #katrina.furious:not(.talking) #angryMouth{display:block}
-.eye{transform-origin:center;animation:blink 4s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 .brow{transition:transform .15s}
-#katrina.angry .browL,#katrina.furious .browL{transform:translateY(5px) rotate(22deg);transform-origin:42px 48px}
-#katrina.angry .browR,#katrina.furious .browR{transform:translateY(5px) rotate(-22deg);transform-origin:78px 48px}
-#katrina.happy .browL{transform:translateY(-3px);transform-origin:42px 48px}
-#katrina.happy .browR{transform:translateY(-3px);transform-origin:78px 48px}
-.cheek{opacity:.5}
+#katrina.angry .browL,#katrina.furious .browL{transform:translateY(5px) rotate(24deg);transform-origin:43px 50px}
+#katrina.angry .browR,#katrina.furious .browR{transform:translateY(5px) rotate(-24deg);transform-origin:77px 50px}
+#katrina.happy .browL{transform:translateY(-3px);transform-origin:43px 50px}
+#katrina.happy .browR{transform:translateY(-3px);transform-origin:77px 50px}
+.cheek{opacity:.55}
 #katrina.angry .cheek,#katrina.furious .cheek,#katrina.happy .cheek{opacity:1}
-#hearts{position:absolute;top:6px;right:8px;left:8px;display:none;justify-content:space-between;font-size:20px;z-index:2}
+#hearts{position:absolute;top:5px;right:8px;left:8px;display:none;justify-content:space-between;font-size:20px;z-index:3}
 #katrina.happy #hearts{display:flex;animation:bounce .4s infinite alternate}
-#steam{position:absolute;top:2px;right:0;left:0;text-align:center;font-size:20px;display:none}
+#steam{position:absolute;top:1px;right:0;left:0;text-align:center;font-size:20px;display:none;z-index:3}
 #katrina.furious #steam{display:block}
-#kname{position:absolute;bottom:2px;right:0;left:0;text-align:center;font-size:12px;font-weight:bold;color:#c2185b}
+#kname{position:absolute;bottom:1px;right:0;left:0;text-align:center;font-size:12px;font-weight:bold;color:#c2185b;z-index:3;text-shadow:0 1px 2px #fff}
 </style></head><body>
 <div id="wrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas>
 <div id="hud">
- <div class="b">👁 Katrina v14</div>
+ <div class="b">👁 Katrina v16</div>
  <button id="btn">▶ تشغيل</button>
  <div class="b" id="fps">FPS: 0</div>
  <button class="red" onclick="location.reload()">■ إيقاف</button>
@@ -73,39 +73,78 @@ button{background:#007bff;color:#fff;border:0;padding:9px 18px;font-size:16px;bo
 <div id="katrina">
 <div id="hearts"><span>💕</span><span>💖</span></div>
 <div id="steam">💢💢</div>
-<svg viewBox="0 0 120 120" width="132" height="132">
- <ellipse cx="60" cy="62" rx="42" ry="46" fill="#5b341f"/>
- <ellipse cx="60" cy="60" rx="34" ry="38" fill="#ffd9b8"/>
- <path d="M26 58 Q28 18 60 16 Q92 18 94 58 Q84 34 60 32 Q36 34 26 58" fill="#3d2314"/>
- <circle cx="28" cy="34" r="10" fill="#ff5c9e"/><circle cx="92" cy="34" r="10" fill="#ff5c9e"/>
- <path class="brow browL" d="M34 48 Q42 44 50 48" stroke="#3d2314" stroke-width="3" fill="none" stroke-linecap="round"/>
- <path class="brow browR" d="M70 48 Q78 44 86 48" stroke="#3d2314" stroke-width="3" fill="none" stroke-linecap="round"/>
- <g class="eye"><ellipse cx="42" cy="58" rx="6" ry="7" fill="#fff"/><circle cx="42" cy="58" r="3.4" fill="#263238"/><circle cx="43.5" cy="56.5" r="1.2" fill="#fff"/></g>
- <g class="eye"><ellipse cx="78" cy="58" rx="6" ry="7" fill="#fff"/><circle cx="78" cy="58" r="3.4" fill="#263238"/><circle cx="79.5" cy="56.5" r="1.2" fill="#fff"/></g>
- <path d="M60 64 Q57 72 60 74" stroke="#d89a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
- <ellipse class="cheek" cx="36" cy="76" rx="8" ry="5" fill="#ff8fab"/>
- <ellipse class="cheek" cx="84" cy="76" rx="8" ry="5" fill="#ff8fab"/>
- <ellipse id="mouth" cx="60" cy="88" rx="10" ry="8" fill="#b03060"/>
- <path id="smile" d="M46 84 Q60 100 74 84 Q60 92 46 84" fill="#b03060"/>
- <path id="angryMouth" d="M48 92 L54 86 L60 92 L66 86 L72 92" stroke="#b03060" stroke-width="3" fill="none" stroke-linecap="round"/>
+<svg viewBox="0 0 120 120" width="148" height="148">
+ <defs>
+  <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffe29a"/><stop offset=".55" stop-color="#e8a94e"/><stop offset="1" stop-color="#b96f24"/>
+  </linearGradient>
+  <radialGradient id="skin" cx=".5" cy=".38" r=".75">
+   <stop offset="0" stop-color="#fff0e2"/><stop offset="1" stop-color="#ffd2ae"/>
+  </radialGradient>
+ </defs>
+ <!-- الشعر الطويل ورا وجهها ونازل على الكتاف -->
+ <path d="M60 4 C30 4 16 26 18 52 C19 74 12 92 20 116 L38 116 C32 92 34 74 36 58 L84 58 C86 74 88 92 82 116 L100 116 C108 92 101 74 102 52 C104 26 90 4 60 4Z" fill="url(#hair)"/>
+ <!-- الرقبة والكتاف -->
+ <path d="M50 96 L70 96 L72 108 C84 110 94 114 98 120 L22 120 C26 114 36 110 48 108Z" fill="#ff8fab"/>
+ <rect x="52" y="88" width="16" height="18" rx="6" fill="#f7c39a"/>
+ <!-- الوجه -->
+ <ellipse cx="60" cy="58" rx="29" ry="35" fill="url(#skin)"/>
+ <!-- غرة الشعر من فوق، الشعر ظاهر مو مغطي وجهها -->
+ <path d="M31 54 C28 24 42 12 60 12 C78 12 92 24 89 54 C84 34 74 27 60 27 C46 27 36 34 31 54Z" fill="url(#hair)"/>
+ <path d="M38 22 C46 15 58 13 68 16" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+ <!-- خصلات شعر على الجوانب -->
+ <path d="M31 48 C26 68 28 88 34 104 C28 86 30 64 36 50Z" fill="#d98e35"/>
+ <path d="M89 48 C94 68 92 88 86 104 C92 86 90 64 84 50Z" fill="#d98e35"/>
+ <path d="M24 58 C22 78 24 96 29 110" stroke="#ffdf9e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M96 58 C98 78 96 96 91 110" stroke="#ffdf9e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <!-- حلق -->
+ <circle cx="31" cy="72" r="3" fill="#ffd700"/><circle cx="89" cy="72" r="3" fill="#ffd700"/>
+ <!-- حواجب -->
+ <path class="brow browL" d="M35 50 Q43 45 51 49" stroke="#7a4a1f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path class="brow browR" d="M69 49 Q77 45 85 50" stroke="#7a4a1f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <!-- عيون خضر كبار مع رموش -->
+ <g class="eye">
+  <ellipse cx="43" cy="59" rx="7" ry="8" fill="#fff"/>
+  <circle cx="43" cy="59" r="4.2" fill="#159947"/><circle cx="43" cy="59" r="2" fill="#102018"/>
+  <circle cx="44.6" cy="57.2" r="1.3" fill="#fff"/>
+  <path d="M36 55 Q43 50 50 55" stroke="#2b1a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M36 55 L33 52 M50 55 L53 52" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g class="eye">
+  <ellipse cx="77" cy="59" rx="7" ry="8" fill="#fff"/>
+  <circle cx="77" cy="59" r="4.2" fill="#159947"/><circle cx="77" cy="59" r="2" fill="#102018"/>
+  <circle cx="78.6" cy="57.2" r="1.3" fill="#fff"/>
+  <path d="M70 55 Q77 50 84 55" stroke="#2b1a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M70 55 L67 52 M84 55 L87 52" stroke="#2b1a10" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <!-- أنف وخدود -->
+ <path d="M60 64 Q57.5 72 60 74 Q62 75 63.5 74" stroke="#d89a6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <ellipse class="cheek" cx="39" cy="75" rx="7.5" ry="4.5" fill="#ff8fab"/>
+ <ellipse class="cheek" cx="81" cy="75" rx="7.5" ry="4.5" fill="#ff8fab"/>
+ <!-- شفايف -->
+ <ellipse id="mouth" cx="60" cy="86" rx="9" ry="7" fill="#c2185b"/>
+ <path d="M50 84 Q55 80 60 83 Q65 80 70 84 Q65 88 60 87 Q55 88 50 84Z" fill="#ff4d7e" opacity=".9"/>
+ <path id="smile" d="M47 83 Q60 98 73 83 Q66 90 60 90 Q54 90 47 83Z" fill="#fff" stroke="#c2185b" stroke-width="2"/>
+ <path id="angryMouth" d="M49 90 L54.5 84 L60 90 L65.5 84 L71 90" stroke="#c2185b" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <!-- وردة بالشعر -->
+ <g transform="translate(88,28)"><circle r="4" fill="#ff5c9e"/><circle cx="-5" r="3.4" fill="#ff8fab"/><circle cx="5" r="3.4" fill="#ff8fab"/><circle cy="-5" r="3.4" fill="#ff8fab"/><circle cy="5" r="3.4" fill="#ff8fab"/><circle r="2" fill="#ffd700"/></g>
 </svg>
-<div id="kname">كاترينا</div>
+<div id="kname">كاترينا 💕</div>
 </div>
 
 <div id="info">اضغط تشغيل، كاترينا ناطرتك</div>
 </div>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=14');</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=16');</script>
 <script type="module">
 import {FilesetResolver,ObjectDetector} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d'),info=document.getElementById('info'),kat=document.getElementById('katrina');
 let detector,lastTime=-1,frames=0,lastFps=Date.now(),lastSay=0,wasCar=false,mySpeed=0;
-let prevDist=999,prevT=0,closing=0,lastShot=0,mutedUntil=0,emptySince=Date.now(),lastChat=0,limit=60,lastLight='',talkTimer=null;
+let prevDist=999,prevT=0,closing=0,mutedUntil=0,emptySince=Date.now(),lastChat=0,limit=60,lastLight='',talkTimer=null;
 let wasDanger=false,happyUntil=0,lastHappySay=0;
 const names={car:'سيارة',truck:'شاحنة',bus:'باص',motorcycle:'دراجة',person:'شخص',bicycle:'دراجة','traffic light':'إشارة مرور','stop sign':'إشارة قف'};
 const realW={car:1.8,truck:2.5,bus:2.5,motorcycle:.8,person:.5,bicycle:.6,'traffic light':.3,'stop sign':.7};
 const chats=['الطريق فاضي، بس لا تسرع، أنا شايفتك','أنا صاحية معك، لا تنعس','سواقتك هادية اليوم، عجبتني','إذا تعبت وقف واشرب شاي، أنا بنطرك'];
 const happyPhrases=['هيك أحبك، بعدت عنها','برافو عليك، هيك السواقة','أيوه هيك، خليك بعيد وروقني','شفت؟ لما تبعد أنا بفرح'];
-
 function setMood(m){kat.classList.remove('happy','angry','furious');if(m)kat.classList.add(m);}
 function speak(t,lv=0,force=false){
  if(Date.now()<mutedUntil&&lv<3&&!force)return;
@@ -122,19 +161,19 @@ function speak(t,lv=0,force=false){
  speechSynthesis.speak(u);
  if(lv>=2)navigator.vibrate?.(lv===3?[300,100,300,100,300]:200);
 }
-function takePhoto(reason){
- let n=Date.now();if(n-lastShot<5000)return;lastShot=n;
+// التصوير بس بطلبك انت: زر أو صوت، ما في تلقائي أبدا
+function takePhoto(){
  let t=document.createElement('canvas');t.width=v.videoWidth;t.height=v.videoHeight;
  let x=t.getContext('2d');x.drawImage(v,0,0);x.drawImage(c,0,0);
  x.fillStyle='rgba(0,0,0,.7)';x.fillRect(0,t.height-34,t.width,34);
  x.fillStyle='#fff';x.font='bold 18px Arial';
- x.fillText(`Katrina ${new Date().toLocaleString()} speed ${mySpeed} ${reason}`,10,t.height-10);
+ x.fillText(`Katrina ${new Date().toLocaleString()} speed ${mySpeed}`,10,t.height-10);
  let url=t.toDataURL('image/jpeg',.85);
  let img=document.getElementById('shot');img.src=url;img.style.display='block';
  setTimeout(()=>img.style.display='none',4000);
- let a=document.createElement('a');a.href=url;a.download='katrina-'+n+'.jpg';a.click();
+ let a=document.createElement('a');a.href=url;a.download='katrina-'+Date.now()+'.jpg';a.click();
 }
-document.getElementById('photoBtn').onclick=()=>{takePhoto('manual');speak('صورت لك، خلص',0,true);};
+document.getElementById('photoBtn').onclick=()=>{takePhoto();speak('صورت لك، خلص',0,true);};
 document.getElementById('nightBtn').onclick=()=>{document.getElementById('wrap').classList.toggle('night');speak('شغلت وضع الليل، صرت شوف أحسن',0,true);};
 document.getElementById('limitBtn').onclick=e=>{limit=limit>=100?40:limit+20;e.target.textContent='🚦 حدي '+limit;speak('حد السرعة صار '+limit,0,true);};
 document.getElementById('micBtn').onclick=()=>{
@@ -142,7 +181,7 @@ document.getElementById('micBtn').onclick=()=>{
  if(!SR){speak('المتصفح ما بيسمعني هون',1,true);return;}
  let r=new SR();r.lang='ar-SA';r.start();info.textContent='كاترينا عم تسمعك... قول: صوري / اسكتي / كم سرعتي';
  r.onresult=e=>{let t=e.results[0][0].transcript;info.textContent='سمعتك: '+t;
-  if(t.includes('صور')){takePhoto('voice');speak('حاضر، صورت',0,true);}
+  if(t.includes('صور')){takePhoto();speak('حاضر، صورت',0,true);}
   else if(t.includes('اسكت')||t.includes('سكتي')){mutedUntil=Date.now()+5*60*1000;speak('حاضر، سكتت خمس دقايق، بس إذا في خطر بصرخ',0,true);}
   else if(t.includes('سرع'))speak('سرعتك '+mySpeed,0,true);
   else speak('سمعتك، بس ما فهمت عليك',0,true);};
@@ -170,7 +209,7 @@ function lightColor(box){
 }
 document.getElementById('btn').onclick=async()=>{
  lastSay=0;setMood('happy');happyUntil=Date.now()+4000;
- speak('اشتغلت عين والو، أنا كاترينا، أنا معك',0,true);
+ speak('اشتغلت عين والو، أنا كاترينا، شوف شعري الجديد',0,true);
  startGPS();info.textContent='كاترينا عم تفتح عيونها...';
  try{await document.documentElement.requestFullscreen();}catch(e){}
  const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
@@ -178,7 +217,7 @@ document.getElementById('btn').onclick=async()=>{
   baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"GPU"},
   runningMode:"VIDEO",scoreThreshold:0.4,maxResults:10,categoryAllowlist:Object.keys(names)});
  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}},audio:false});
- await v.play();info.textContent='كاترينا اشتغلت بمشاعرها';loop();
+ await v.play();info.textContent='كاترينا اشتغلت بشعرها الجديد';loop();
 };
 function loop(){
  requestAnimationFrame(loop);
@@ -189,10 +228,8 @@ function loop(){
  ctx.strokeStyle='rgba(0,180,255,.9)';ctx.lineWidth=3;ctx.beginPath();
  ctx.moveTo(c.width*.32,c.height);ctx.lineTo(c.width*.47,c.height*.55);
  ctx.moveTo(c.width*.68,c.height);ctx.lineTo(c.width*.53,c.height*.55);ctx.stroke();
-
  let brakeAt=Math.max(3,mySpeed*0.15),angryAt=Math.max(7,mySpeed*0.3),alertAt=Math.max(12,mySpeed*0.5);
  let closest=999,closeName='',carDist=999,carName='',carWhere='أمامك';
-
  for(const d of res.detections){
   const cat=d.categories[0].categoryName,box=d.boundingBox;
   if(!names[cat])continue;
@@ -214,31 +251,25 @@ function loop(){
  let now=Date.now();
  closing=(carDist<999&&prevDist<999&&now>prevT)?(prevDist-carDist)/((now-prevT)/1000):0;
  if(carDist<999){prevDist=carDist;prevT=now;}
-
  document.getElementById('count').textContent='الآن: '+res.detections.length;
  document.getElementById('danger').style.display=closest<angryAt?'block':'none';
  info.textContent=closest<999?`أقرب شي: ${closeName} على ${closest.toFixed(0)} متر`+(closing>2?' وعم يقرب بسرعة':closing<-2?' وعم يبعد، برافو':''):'الطريق فاضي قدامك';
-
  if(carDist<999&&!wasCar){speak(`${carName} ${carWhere} على ${carDist.toFixed(0)} متر`,0);wasCar=true;emptySince=now;}
  if(carDist>=999)wasCar=false;
  if(closest>=999&&now-emptySince>45000&&now-lastChat>45000){lastChat=now;setMood('happy');happyUntil=now+4000;speak(chats[Math.floor(Math.random()*chats.length)],0);}
  if(mySpeed>limit+5){setMood('angry');speak(`خفف، سرعتك ${mySpeed} والحد ${limit}`,2);}
-
- // المشاعر: غضب عند الاقتراب، فرح عند الابتعاد
  if(closest<brakeAt){
   wasDanger=true;setMood('furious');
   document.getElementById('danger').textContent='🚨 فرمل!!!';
-  speak('يا أبو يوسف! فرمل! فرمل!',3);takePhoto('danger '+closest.toFixed(0)+'m');
+  speak('يا أبو يوسف! فرمل! فرمل!',3);
  }else if(closest<angryAt||closing>8){
   wasDanger=true;setMood('angry');
   document.getElementById('danger').textContent='⚠ قريب زيادة!';
   document.getElementById('danger').style.display='block';
   speak(closing>8?'عم تقرب بسرعة! ابعد!':'ابعد! ابعد! رح تصدم!',2);
  }else if(wasDanger&&(closest>alertAt||closing<-1.5)){
-  // بعد عنها بعد ما كان قريب: فرح
   wasDanger=false;setMood('happy');happyUntil=now+5000;
-  if(now-lastHappySay>8000){lastHappySay=now;
-   speak(happyPhrases[Math.floor(Math.random()*happyPhrases.length)],0,true);}
+  if(now-lastHappySay>8000){lastHappySay=now;speak(happyPhrases[Math.floor(Math.random()*happyPhrases.length)],0,true);}
  }else if(closest<alertAt){
   setMood('angry');speak(`انتبه، قربت، ${closest.toFixed(0)} متر`,1);
  }else if(now<happyUntil){
@@ -247,7 +278,6 @@ function loop(){
   setMood(closest>=999?'happy':'');
   if(closest>=999)happyUntil=now+2000;
  }
-
  frames++;if(Date.now()-lastFps>1000){document.getElementById('fps').textContent='FPS: '+frames;frames=0;lastFps=Date.now();}
 }
 </script></body></html>
